@@ -5,6 +5,7 @@ Live: https://drshantanusamanta.in (Netlify project "drshantanu")
 ## Layout
 ```
 public/index.html                 the website (single page)
+public/vitals/                    animated header: ECG, 3D heart, blood vessel, typed conditions, monitor beep
 netlify/functions/gemini.mts      AI Health Assistant: chat, diet charts, report simplifier (/api/gemini)
 netlify/functions/counter.mjs     visitor counter, Netlify Blobs (/api/counter)
 netlify.toml                      publish = public, functions = netlify/functions, no build step

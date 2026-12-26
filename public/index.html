@@ -56,6 +56,8 @@
         }
     </script>
 
+    <link rel="stylesheet" href="/vitals/vitals.css">
+
     <style>
         .chat-bubble { position: relative; display: inline-block; padding: 12px 18px; border-radius: 12px; max-width: 85%; margin-bottom: 12px; font-size: 0.95rem; line-height: 1.5; }
         .user-msg { background-color: #0284c7; color: white; border-bottom-right-radius: 2px; float: right; clear: both; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
@@ -175,6 +177,27 @@
 
     <!-- Hero Section -->
     <section id="home" class="pt-32 pb-20 overflow-hidden bg-gradient-to-br from-tint-200 via-tint-100 to-brand-100">
+        <!-- Animated header: ECG, beating heart, blood vessel, conditions (see /vitals) -->
+        <div id="vitals" class="vx">
+            <p class="vx-sr">Illustration: a moving ECG with a beating heart, and blood cells flowing through a blood vessel. Conditions treated include hypertension, diabetes, hypothyroidism, hyperthyroidism, dyslipidemia, asthma, COPD, pneumonia, urinary tract infection and arthritis.</p>
+            <div class="vx-monitor">
+                <canvas class="vx-ecg" aria-hidden="true"></canvas>
+                <div class="vx-heart" aria-hidden="true"><canvas></canvas></div>
+                <div class="vx-read" aria-hidden="true">
+                    <p class="vx-name"></p>
+                    <p class="vx-note"></p>
+                </div>
+                <div class="vx-ctl">
+                    <button type="button" class="vx-play"></button>
+                    <button type="button" class="vx-sound"></button>
+                </div>
+            </div>
+            <div class="vx-vessel" aria-hidden="true">
+                <canvas class="vx-wall"></canvas>
+                <canvas class="vx-cells"></canvas>
+            </div>
+            <div class="vx-type" aria-hidden="true"><p class="vx-word"><span></span><i class="vx-caret"></i></p></div>
+        </div>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row items-center gap-12">
                 <div class="md:w-1/2" data-aos="fade-right">
@@ -547,6 +570,7 @@
                 <div class="text-sm">&copy; <span id="year">2026</span>. All rights reserved.</div>
             </div>
         </div>
+        <p class="vx-credit">ECG traces are simulated for illustration. Heart model adapted from BodyParts3D, &copy; The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>.</p>
     </footer>
 
     <!-- AOS Script -->
@@ -901,5 +925,6 @@
         })();
     })();
     </script>
+    <script type="module" src="/vitals/vitals.js"></script>
 </body>
 </html>
